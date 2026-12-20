@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sara Elmowafi | Front-End Developer</title>
+
+  <!-- Bootstrap + Font -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='15' fill='%23070b1a' stroke='%232f7bff' stroke-width='3'/%3E%3Ctext x='24' y='29.5' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='15' fill='white'%3ESE%3C/text%3E%3Cellipse cx='24' cy='24' rx='22' ry='7.5' fill='none' stroke='%236fb1ff' stroke-width='2' transform='rotate(-25 24 24)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Moving stars (created by script.js) -->
+  <canvas id="space"></canvas>
+  <div id="warp"></div>
+
+  <!-- Launch intro (rocket lift-off) -->
+  <div id="intro">
+    <div class="istars" id="istars"></div>
+    <div class="tower"></div>
+    <div class="glow"></div>
+    <div class="big-rocket rocket-svg"></div>
+    <div id="puffs"></div>
+    <div class="ground"></div>
+    <button id="skip">Skip</button>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="topbar">
+    <div class="container topbar-in">
+      <a class="logo" href="#home" aria-label="Sara Elmowafi - Home">
+        <svg class="logo-mark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cc2ff"/><stop offset="1" stop-color="#2f7bff"/></linearGradient>
+          <radialGradient id="lgB" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#1d3f86"/><stop offset="1" stop-color="#070b1a"/></radialGradient></defs>
+          <circle cx="24" cy="24" r="15" fill="url(#lgB)" stroke="url(#lgG)" stroke-width="2"/>
+          <text x="24" y="29.2" text-anchor="middle" font-family="Exo 2, sans-serif" font-weight="600" font-size="14" fill="#fff">SE</text>
+          <ellipse cx="24" cy="24" rx="22" ry="7.5" fill="none" stroke="url(#lgG)" stroke-width="1.6" transform="rotate(-25 24 24)" opacity=".95"/>
+          <circle cx="43.9" cy="14.7" r="2.8" fill="#ffd27a"/></svg>
+        <span class="logo-text">Sara <b>Elmowafi</b></span>
+      </a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+      <ul class="menu" id="menu">
+        <li><a class="nav-link" href="#home">Home</a></li>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#services">Services</a></li>
+        <li><a class="nav-link" href="#projects">Projects</a></li>
+        <li><a class="nav-link" href="#skills">Skills</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="d-flex align-items-center">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 text-center text-lg-start order-2 order-lg-1">
+          <p class="small-title">Hello, I'm</p>
+          <h1 class="name">Sara Elmowafi</h1>
+          <p class="typed-line"><span id="typed"></span><span class="cursor">|</span></p>
+          <p class="roles">Front-End Developer | Business Information Systems Specialist | Graphic Designer</p>
+          <div class="hero-btns">
+            <a href="#projects" class="btn btn-glow">View Projects</a>
+            <a href="#contact" class="btn btn-outline-glow">Contact Me</a>
+          </div>
+        </div>
+
+        <!-- Planet with my photo -->
+        <div class="col-lg-6 text-center order-1 order-lg-2">
+          <div class="solar" id="solar">
+            <svg class="orbits" id="orbits" viewBox="0 0 640 480"></svg>
+            <img src="sara.jpg" alt="Sara Elmowafi" class="me">
+            <div id="bodies"></div>
+            <div class="sat">
+              <svg viewBox="0 0 90 50" xmlns="http://www.w3.org/2000/svg"><defs>
+                <linearGradient id="sp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f86d6"/><stop offset="1" stop-color="#17306a"/></linearGradient>
+                <linearGradient id="sgold" x1="0" x2="1"><stop offset="0" stop-color="#b8892b"/><stop offset=".5" stop-color="#f6d27a"/><stop offset="1" stop-color="#9a6f1e"/></linearGradient></defs>
+                <rect x="2" y="14" width="30" height="22" fill="url(#sp)" stroke="#9fc2f0" stroke-width=".6"/>
+                <rect x="58" y="14" width="30" height="22" fill="url(#sp)" stroke="#9fc2f0" stroke-width=".6"/>
+                <path d="M12 14V36M22 14V36M68 14V36M78 14V36M2 25H32M58 25H88" stroke="#9fc2f0" stroke-width=".4"/>
+                <rect x="34" y="16" width="22" height="18" rx="3" fill="url(#sgold)"/>
+                <circle cx="45" cy="25" r="5" fill="#e8eef9"/><line x1="45" y1="16" x2="45" y2="6" stroke="#cfd7e6"/><circle cx="45" cy="5" r="2" fill="#e5484d"/></svg>
+            </div>
+            <span class="comet c1"></span><span class="comet c2"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container reveal">
+      <h2 class="section-title">About Me</h2>
+      <div class="row align-items-center g-4">
+        <div class="col-lg-5 text-center"><img src="astronaut.png" class="astro-photo" alt="Astronaut floating in space"></div>
+        <div class="col-lg-7"><div class="about-card">
+        
+        <p>I'm a Front-End Developer with a background in graphic design. I enjoy turning ideas and designs into clean, modern, and responsive websites.</p>
+        <p>I work with HTML, CSS, JavaScript, and React to build interactive and user-friendly interfaces that look good and work smoothly across different devices.</p>
+        <p>My design background helps me pay attention to details, layouts, colors, and the overall user experience, not just the code.</p>
+        <p class="mb-0">I'm always looking to improve my skills and deliver websites that meet each project's needs.</p>
+      </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container reveal">
+      <h2 class="section-title">Services</h2>
+      <p class="text-center hint">What I can build and manage for you</p>
+      <div class="row g-4 mt-2 justify-content-center">
+      <div class="col-lg-4 col-md-6">
+        <div class="svc-card">
+          <div class="svc-img">
+            <!-- <svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Responsive website on laptop, tablet and phone"> -->
+              <img src="mocap.png" alt="Responsive website on laptop, tablet and phone">
+              <defs><linearGradient id="sfa" x1="0" x2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs>
+              <rect x="64" y="22" width="192" height="116" rx="8" fill="#0a1128" stroke="#4d9bff" stroke-width="2"/>
+              <rect x="64" y="22" width="192" height="14" rx="8" fill="#14214a"/><circle cx="74" cy="29" r="2.2" fill="#ff6b6b"/><circle cx="82" cy="29" r="2.2" fill="#ffd27a"/><circle cx="90" cy="29" r="2.2" fill="#4cc38a"/>
+              <rect x="74" y="46" width="90" height="10" rx="3" fill="url(#sfa)"/><rect x="74" y="62" width="70" height="5" rx="2" fill="#35508f"/><rect x="74" y="72" width="80" height="5" rx="2" fill="#35508f"/><rect x="74" y="86" width="34" height="12" rx="6" fill="#4d9bff"/>
+              <rect x="176" y="46" width="70" height="58" rx="6" fill="url(#sfa)" opacity=".85"/><circle cx="211" cy="75" r="14" fill="#fff" opacity=".25"/>
+              <rect x="74" y="110" width="52" height="20" rx="4" fill="#14214a"/><rect x="132" y="110" width="52" height="20" rx="4" fill="#14214a"/><rect x="190" y="110" width="56" height="20" rx="4" fill="#14214a"/>
+              <path d="M48 138h224l-12 12H60z" fill="#1c2d62" stroke="#4d9bff" stroke-width="1.5"/>
+              <rect x="10" y="74" width="62" height="92" rx="8" fill="#0a1128" stroke="#4d9bff" stroke-width="2"/>
+              <rect x="17" y="82" width="48" height="9" rx="3" fill="url(#sfa)"/><rect x="17" y="96" width="48" height="30" rx="4" fill="#14214a"/><rect x="17" y="132" width="32" height="4" rx="2" fill="#35508f"/><rect x="17" y="141" width="40" height="4" rx="2" fill="#35508f"/><rect x="17" y="150" width="22" height="8" rx="4" fill="#4d9bff"/>
+              <rect x="262" y="88" width="42" height="80" rx="8" fill="#0a1128" stroke="#4d9bff" stroke-width="2"/>
+              <rect x="268" y="96" width="30" height="8" rx="3" fill="url(#sfa)"/><rect x="268" y="108" width="30" height="24" rx="4" fill="#14214a"/><rect x="268" y="137" width="22" height="4" rx="2" fill="#35508f"/><rect x="268" y="146" width="16" height="8" rx="4" fill="#4d9bff"/>
+            </svg>
+          </div>
+          <div class="svc-body">
+            <h3>Front-End Development</h3>
+            <p class="svc-sub">Responsive websites that work on every device</p>
+            <ul>
+            <li>Website Development</li>
+            <li>Landing Page Development</li>
+            <li>Responsive Web Design</li>
+            <li>PSD to HTML Conversion</li>
+            <li>Figma to HTML Conversion</li>
+            <li>HTML &amp; CSS Development</li>
+            <li>JavaScript Functionality</li>
+            <li>Website UI Implementation</li>
+            <li>Website Maintenance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="svc-card">
+          <div class="svc-img">
+            <!-- <svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spreadsheet, charts and reports"> -->
+                            <img src="dash.jpg" alt="Responsive website on laptop, tablet and phone">
+
+              <defs><linearGradient id="sba" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#6fe0c5"/></linearGradient></defs>
+              <rect x="22" y="16" width="276" height="158" rx="10" fill="#0a1128" stroke="#4d9bff" stroke-width="2"/>
+              <rect x="22" y="16" width="276" height="18" rx="10" fill="#14214a"/><rect x="34" y="22" width="60" height="6" rx="3" fill="#4cc38a"/>
+              <g stroke="#2a3f7a" stroke-width="1"><path d="M34 52h120M34 70h120M34 88h120M34 106h120M34 124h120M34 142h120M34 160h120M34 44v124M74 44v124M114 44v124M154 44v124"/></g>
+              <rect x="34" y="44" width="120" height="8" fill="#1d3a7a"/><rect x="76" y="72" width="36" height="14" fill="#4cc38a" opacity=".55"/><rect x="36" y="108" width="36" height="14" fill="#4d9bff" opacity=".5"/><rect x="116" y="126" width="36" height="14" fill="#ffd27a" opacity=".5"/>
+              <g fill="url(#sba)"><rect x="176" y="118" width="16" height="42" rx="3"/><rect x="198" y="96" width="16" height="64" rx="3"/><rect x="220" y="108" width="16" height="52" rx="3"/><rect x="242" y="76" width="16" height="84" rx="3"/><rect x="264" y="58" width="16" height="102" rx="3"/></g>
+              <path d="M176 102 L206 84 L228 92 L250 64 L274 46" fill="none" stroke="#ffd27a" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="274" cy="46" r="4" fill="#ffd27a"/>
+              <circle cx="228" cy="50" r="0" fill="none"/>
+            </svg>
+          </div>
+          <div class="svc-body">
+            <h3>Business Information Systems &amp; Administrative Support</h3>
+            <p class="svc-sub">Organized data, reports and smooth daily operations</p>
+            <ul>
+            <li>Data Entry &amp; Management</li>
+            <li>Business Operations Support</li>
+            <li>Administrative Support</li>
+            <li>Data Organization &amp; Reporting</li>
+            <li>Microsoft Excel &amp; Documentation</li>
+            <li>Business Systems Support</li>
+            <li>CRM &amp; ERP Data Management</li>
+            <li>Workflow Coordination</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="svc-card">
+          <div class="svc-img">
+
+              <img src="design.jpg" alt="Responsive website on laptop, tablet and phone">
+            <defs><linearGradient id="sga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6bb5"/><stop offset="1" stop-color="#7a5cff"/></linearGradient>
+              <linearGradient id="sgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff5f6d"/></linearGradient>
+              <linearGradient id="sgc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#6fe0c5"/></linearGradient></defs>
+              <g><rect x="12" y="30" width="92" height="124" rx="10" fill="#0a1128" stroke="#4d9bff" stroke-width="1.5"/><circle cx="26" cy="43" r="6" fill="url(#sga)"/><rect x="36" y="40" width="34" height="5" rx="2" fill="#35508f"/>
+              <rect x="18" y="55" width="80" height="80" rx="6" fill="url(#sga)"/><circle cx="58" cy="90" r="22" fill="#fff" opacity=".25"/><rect x="36" y="118" width="44" height="6" rx="3" fill="#fff"/><path d="M26 146l5-4 5 4-5 4z" fill="#ff6bb5"/></g>
+              <g><rect x="114" y="14" width="92" height="124" rx="10" fill="#0a1128" stroke="#4d9bff" stroke-width="1.5"/><circle cx="128" cy="27" r="6" fill="url(#sgb)"/><rect x="138" y="24" width="34" height="5" rx="2" fill="#35508f"/>
+              <rect x="120" y="39" width="80" height="80" rx="6" fill="url(#sgb)"/><path d="M160 54l9 18 20 3-14 14 4 20-19-10-19 10 4-20-14-14 20-3z" fill="#fff" opacity=".85"/><path d="M128 130l5-4 5 4-5 4z" fill="#ffb347"/></g>
+              <g><rect x="216" y="42" width="92" height="124" rx="10" fill="#0a1128" stroke="#4d9bff" stroke-width="1.5"/><circle cx="230" cy="55" r="6" fill="url(#sgc)"/><rect x="240" y="52" width="34" height="5" rx="2" fill="#35508f"/>
+              <rect x="222" y="67" width="80" height="80" rx="6" fill="url(#sgc)"/><rect x="236" y="82" width="52" height="8" rx="4" fill="#fff"/><rect x="236" y="96" width="36" height="6" rx="3" fill="#fff" opacity=".7"/><circle cx="262" cy="125" r="12" fill="none" stroke="#fff" stroke-width="3"/><path d="M230 158l5-4 5 4-5 4z" fill="#6fe0c5"/></g>
+            </svg>
+          </div>
+          <div class="svc-body">
+            <h3>Graphic Design</h3>
+            <p class="svc-sub">Social media posts, branding and print</p>
+            <ul>
+            <li>Social Media Design</li>
+            <!-- <li>Logo Design</li> -->
+            <li>Brand Identity Design</li>
+            <li>Marketing &amp; Advertising Materials</li>
+            <li>Photo Editing &amp; Retouching</li>
+            <li>Banner &amp; Poster Design</li>
+        
+            <li>Print Design</li>
+            <li>Image Manipulation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS (each planet = one project) -->
+  <section id="projects">
+    <div class="container reveal">
+      <h2 class="section-title">Projects</h2>
+      <p class="text-center hint">Click a planet to open the project</p>
+
+      <!-- Planets 4-8 are placeholders: change the name and the href="javascript:void(0)" to your real project link -->
+      <div class="row text-center g-5 mt-2 justify-content-center">
+
+        <div class="col-md-4">
+          <div class="planet-wrap"><a class="planet pn pe" href="https://saraelmowafi.github.io/REWAQ/" target="_blank" aria-label="Open project"><canvas data-type="earth" data-size="120"></canvas></a></div>
+          <h3 class="planet-name">Rewaq</h3>
+          <p class="planet-desc">Luxury furniture website with room collections and customer reviews</p>
+        </div>
+
+        <div class="col-md-4">
+          <div class="planet-wrap"><a class="planet pn pj" href="https://saraelmowafi.github.io/K-glow-Skincare/" target="_blank" aria-label="Open project"><canvas data-type="jupiter" data-size="235"></canvas></a></div>
+          <h3 class="planet-name">K-GLOW Skincare</h3>
+          <p class="planet-desc">Korean skin and hair care store with smart filters by brand and skin type</p>
+        </div>
+
+        <div class="col-md-4">
+          <div class="planet-wrap"><a class="planet p3" href="https://saraelmowafi.github.io/Elora/" target="_blank" aria-label="Open project"><img src="planets/saturn.png" alt="Saturn with rings"></a></div>
+          <h3 class="planet-name">Elora</h3>
+          <p class="planet-desc"> A premium, responsive café website featuring elegant design</p>
+        </div>
+<!-- 
+        <div class="col-md-4">
+          <div class="planet-wrap"><a class="planet pn pm" href="javascript:void(0)" target="_blank" aria-label="Open project"><canvas data-type="mercury" data-size="50"></canvas></a></div>
+          <h3 class="planet-name">Cosmic Dashboard</h3>
+          <p class="planet-desc">Analytics dashboard with live charts</p>
+        </div>
+
+        <div class="col-md-4">
+          <div class="planet-wrap"><a class="planet pn pv" href="javascript:void(0)" target="_blank" aria-label="Open project"><canvas data-type="venus" data-size="112"></canvas></a></div>
+          <h3 class="planet-name">Nebula Landing Page</h3>
+          <p class="planet-desc">Modern landing page for a startup</p>
+        </div>
+
+        <div class="col-md-4">
+          <div class="planet-wrap"><a class="planet pn pr" href="javascript:void(0)" target="_blank" aria-label="Open project"><canvas data-type="mars" data-size="66"></canvas></a></div>
+          <h3 class="planet-name">Orbit Weather App</h3>
+          <p class="planet-desc">Weather app with a 5-day forecast</p>
+        </div>
+
+        <div class="col-md-4">
+          <div class="planet-wrap"><a class="planet pn pu" href="javascript:void(0)" target="_blank" aria-label="Open project"><canvas data-type="uranus" data-size="150"></canvas></a></div>
+          <h3 class="planet-name">Stellar Portfolio</h3>
+          <p class="planet-desc">Personal portfolio for a creative</p>
+        </div>
+
+        <div class="col-md-4">
+          <div class="planet-wrap"><a class="planet pn pp" href="javascript:void(0)" target="_blank" aria-label="Open project"><canvas data-type="neptune" data-size="145"></canvas></a></div>
+          <h3 class="planet-name">Galaxy Store</h3>
+          <p class="planet-desc">Online store with cart and checkout</p>
+        </div> -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS (space station) -->
+  <section id="skills">
+    <div class="container reveal">
+      <h2 class="section-title">Skills Station</h2>
+      <div class="station">
+        <!-- <div class="station-rocket rocket-svg"></div> -->
+        <div class="module">
+          <h4>Front-End</h4>
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">React</span>
+          <span class="chip">Bootstrap</span>
+        </div>
+
+        <div class="module">
+          <h4>Business</h4>
+          <span class="chip">Data Entry</span>
+          <span class="chip">Microsoft Excel</span>
+          <span class="chip">Microsoft Word</span>
+          <span class="chip">Reporting</span>
+          <span class="chip">CRM &amp; ERP</span>
+          <span class="chip">Documentation</span>
+          <span class="chip">Workflow Coordination</span>
+          <span class="chip">Administrative Support</span>
+        </div>
+
+        <div class="module">
+          <h4>Design</h4>
+          <span class="chip">Graphic Design</span>
+          <span class="chip">Adobe Photoshop</span>
+          <span class="chip">Adobe Illustrator</span>
+          <span class="chip">Adobe Premiere</span>
+          <span class="chip">Layouts</span>
+          <span class="chip">Colors</span>
+          <span class="chip">User Experience</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container reveal text-center">
+      <h2 class="section-title">Contact</h2>
+      <p class="hint">Ready for launch? Let's build something together.</p>
+      <a href="mailto:saraelhosenyelmowafi@gmail.com" class="btn btn-glow my-3">Send Email 🚀</a>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/sara-elmowafi-4436531ba" target="_blank" aria-label="LinkedIn" title="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16">
+  <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+</svg></a>
+        <a href="https://www.behance.net/sarasoo4" target="_blank" aria-label="Behance" title="Behance"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-behance" viewBox="0 0 16 16">
+  <path d="M4.654 3c.461 0 .887.035 1.278.14.39.07.711.216.996.391s.497.426.641.747c.14.32.216.711.216 1.137 0 .496-.106.922-.356 1.242-.215.32-.566.606-.997.817.606.176 1.067.496 1.348.922s.461.957.461 1.563c0 .496-.105.922-.285 1.278a2.3 2.3 0 0 1-.782.887c-.32.215-.711.39-1.137.496a5.3 5.3 0 0 1-1.278.176L0 12.803V3zm-.285 3.978c.39 0 .71-.105.957-.285.246-.18.355-.497.355-.887 0-.216-.035-.426-.105-.567a1 1 0 0 0-.32-.355 1.8 1.8 0 0 0-.461-.176c-.176-.035-.356-.035-.567-.035H2.17v2.31c0-.005 2.2-.005 2.2-.005zm.105 4.193c.215 0 .426-.035.606-.07.176-.035.356-.106.496-.216s.25-.215.356-.39c.07-.176.14-.391.14-.641 0-.496-.14-.852-.426-1.102-.285-.215-.676-.32-1.137-.32H2.17v2.734h2.305zm6.858-.035q.428.427 1.278.426c.39 0 .746-.106 1.032-.286q.426-.32.53-.64h1.74c-.286.851-.712 1.457-1.278 1.848-.566.355-1.243.566-2.06.566a4.1 4.1 0 0 1-1.527-.285 2.8 2.8 0 0 1-1.137-.782 2.85 2.85 0 0 1-.712-1.172c-.175-.461-.25-.957-.25-1.528 0-.531.07-1.032.25-1.493.18-.46.426-.852.747-1.207.32-.32.711-.606 1.137-.782a4 4 0 0 1 1.493-.285c.606 0 1.137.105 1.598.355.46.25.817.532 1.102.958.285.39.496.851.641 1.348.07.496.105.996.07 1.563h-5.15c0 .58.21 1.11.496 1.396m2.24-3.732c-.25-.25-.642-.391-1.103-.391-.32 0-.566.07-.781.176s-.356.25-.496.39a.96.96 0 0 0-.25.497c-.036.175-.07.32-.07.46h3.196c-.07-.526-.25-.882-.497-1.132zm-3.127-3.728h3.978v.957h-3.978z"/>
+</svg></a>
+        <a href="https://github.com/saraelhosenyelmowafi-sys" target="_blank" aria-label="GitHub" title="GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
+  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+</svg></a>
+        <a href="https://wa.me/201026540835" target="_blank" aria-label="WhatsApp" title="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg></a>
+      </div>
+      <!-- <p class="wa-number"><a href="https://wa.me/201026540835" target="_blank">WhatsApp: +20 102 654 0835</a></p> -->
+      <p class="footer">© 2026 Sara Elmowafi · Planet photos: NASA / ESA Hubble</p>
+    </div>
+  </section>
+
+  <!-- Back to top rocket -->
+  <a href="#home" id="topRocket"><span class="rocket-svg"></span></a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="textures.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
